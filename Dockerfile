@@ -40,7 +40,7 @@ ENV NODE_ENV=production \
     AWS_REGION=ap-south-1 \
     DDB_TABLE=aviz-lab-todo \
     TIME_ZONE=Asia/Kolkata \
-    SEED_WEB_ROOT=always
+    SEED_WEB_ROOT=ifempty
 
 WORKDIR /opt/app
 # What changes rarely comes first, what changes often comes last.

@@ -2,7 +2,7 @@
 
 A small to-do list for learning Docker and Amazon ECS. It runs on your laptop with one command, and on AWS with one CloudFormation template.
 
-It is the project of **Lab 28-E** in the *DevOps Handbook* of [Aviz Academy](https://avizacademy.com).
+It is the project of **Lab 28-E** (run it on Amazon ECS) and **Lab 33-C** (bring every push to ECS with GitHub Actions) in the *DevOps Handbook* of [Aviz Academy](https://avizacademy.com).
 
 <img src="docs/app.png" alt="The to-do list with three tasks" width="520">
 
@@ -133,3 +133,21 @@ curl -X POST http://localhost:8080/api/tasks -H 'Content-Type: application/json'
 | `502 Bad Gateway` for `/api/tasks` | nginx runs, Node.js is not ready yet. Wait a few seconds, then read the log |
 | `exec format error` | The image was built for another processor. Build it with `--platform linux/amd64` |
 | `port is already allocated` | Another program uses port 8080. Change `"8080:80"` in `compose.yaml`, for example to `"8090:80"` |
+
+## Every push goes to ECS
+
+The workflow [`.github/workflows/ecs-capstone.yaml`](.github/workflows/ecs-capstone.yaml) is the capstone of the class: it builds the image, pushes it to ECR, makes a new revision of the task definition, updates the service, and waits until the new version runs. Lab 33-C explains it line by line.
+
+Work in your own fork, and first run the app on AWS as above. In your fork the workflow needs:
+
+| Kind | Name | Value |
+|---|---|---|
+| Secret | `AWS_ROLE_ARN` | The ARN of a role that trusts your fork (OIDC) |
+| Variable | `AWS_REGION` | `ap-south-1` |
+| Variable | `ECR_REPO_NAME` | `aviz-lab-todo` |
+| Variable | `ECS_CLUSTER_NAME` | `aviz-lab-todo-cluster` |
+| Variable | `ECS_SERVICE_NAME` | `aviz-lab-todo-service` |
+| Variable | `ECS_CONTAINER_NAME` | `todo` |
+| Variable | `ECS_TASK_DEF_NAME` | `aviz-lab-todo` |
+
+Before you delete the stack, switch the workflow off: `gh workflow disable ecs-capstone.yaml`.
