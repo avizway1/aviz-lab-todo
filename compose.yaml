@@ -1,0 +1,48 @@
+# The app on your laptop, without an AWS account:
+#
+#   docker compose up --build            then open http://localhost:8080
+#   docker compose run --rm test         calls every part of the API once
+#   docker compose down                  stops it, the tasks stay
+#   docker compose down --volumes        stops it and deletes the tasks
+
+name: aviz-lab-todo
+
+services:
+  todo:
+    build: .
+    image: aviz-lab-todo:1.0
+    ports:
+      - "8080:80"
+    environment:
+      DDB_ENDPOINT: http://db:8000
+      # Take the pages from the image at every start, so that you see your changes.
+      SEED_WEB_ROOT: always
+    volumes:
+      - site:/usr/share/nginx/html     # on ECS this is Amazon EFS
+    depends_on:
+      - db
+
+  # DynamoDB Local: the database of AWS as a small program for tests.
+  db:
+    image: amazon/dynamodb-local:3.3.2
+    command: -jar DynamoDBLocal.jar -sharedDb -dbPath /home/dynamodblocal/data
+    user: root                         # a new Docker volume belongs to root
+    volumes:
+      - data:/home/dynamodblocal/data
+
+  test:
+    image: node:24-alpine
+    profiles: [test]
+    working_dir: /app
+    command: node --test
+    environment:
+      BASE_URL: http://todo
+    volumes:
+      - ./test:/app/test:ro
+    depends_on:
+      todo:
+        condition: service_healthy
+
+volumes:
+  site:
+  data:

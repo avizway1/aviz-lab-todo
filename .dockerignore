@@ -1,0 +1,13 @@
+# Only what the image needs goes to the build.
+.git*
+.dockerignore
+.env
+**/.DS_Store
+node_modules
+npm-debug.log
+Dockerfile
+compose.yaml
+README.md
+aws
+docs
+test

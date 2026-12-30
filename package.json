@@ -1,0 +1,19 @@
+{
+  "name": "aviz-lab-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The to-do app of Aviz Academy: nginx, Node.js and Amazon DynamoDB in one container",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=spec"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1199.0",
+    "@aws-sdk/lib-dynamodb": "^3.1199.0",
+    "express": "^5.3.0"
+  }
+}
