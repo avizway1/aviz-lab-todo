@@ -62,5 +62,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 # signal that Docker and ECS normally send.
 STOPSIGNAL SIGTERM
 
-ENTRYPOINT ["dumb-init", "--single-child", "--", "/usr/local/bin/docker-entrypoint.sh"]
+ENTRYPOINT ["dumb-init", "--single-child", "--", "/usr/local/bin/docker-entrypoints.sh"]
 CMD ["nginx", "-g", "daemon off;"]
