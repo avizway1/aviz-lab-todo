@@ -136,7 +136,7 @@ curl -X POST http://localhost:8080/api/tasks -H 'Content-Type: application/json'
 
 ## Every push goes to ECS
 
-The workflow [`.github/workflows/ecs-capstone.yaml`](.github/workflows/ecs-capstone.yaml) is the capstone of the class: it builds the image, pushes it to ECR, makes a new revision of the task definition, updates the service, and waits until the new version runs. Lab 33-C explains it line by line.
+The workflow [`.github/workflows/ecs-deploy.yaml`](.github/workflows/ecs-deploy.yaml) goes the whole way: it builds the image, pushes it to ECR, makes a new revision of the task definition, updates the service, and waits until the new version runs. Lab 33-C explains it line by line.
 
 Work in your own fork, and first run the app on AWS as above. In your fork the workflow needs:
 
@@ -150,4 +150,4 @@ Work in your own fork, and first run the app on AWS as above. In your fork the w
 | Variable | `ECS_CONTAINER_NAME` | `todo` |
 | Variable | `ECS_TASK_DEF_NAME` | `aviz-lab-todo` |
 
-Before you delete the stack, switch the workflow off: `gh workflow disable ecs-capstone.yaml`.
+Before you delete the stack, switch the workflow off: `gh workflow disable ecs-deploy.yaml`.
